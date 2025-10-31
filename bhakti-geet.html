@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhakti Geet - TapYatra</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/bhakti-geet.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-om"></i>
+          <span>TapYatra</span>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="temples.html" class="nav-link">Temples</a>
+          <a href="bhakti-geet.html" class="nav-link active">Bhakti Geet</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="routes.html" class="nav-link">Routes</a>
+          <a href="tickets.html" class="nav-link">Tickets</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-controls">
+          <div class="language-switch">
+            <i class="fas fa-globe"></i>
+            <select id="language-select">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+            </select>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bhakti-header">
+      <div class="container">
+        <h1>Bhakti Geet</h1>
+        <p>Divine melodies for your spiritual journey</p>
+      </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="music-search">
+      <div class="container">
+        <div class="search-container">
+          <input
+            type="text"
+            placeholder="Search songs, artists, albums..."
+            id="music-search"
+          />
+          <button class="search-btn">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        <div class="filter-options">
+          <select id="category-filter">
+            <option value="">All Categories</option>
+            <option value="bhajan">Bhajan</option>
+            <option value="aarti">Aarti</option>
+            <option value="mantra">Mantra</option>
+            <option value="kirtan">Kirtan</option>
+            <option value="chalisa">Chalisa</option>
+          </select>
+          <select id="deity-filter">
+            <option value="">All Deities</option>
+            <option value="krishna">Lord Krishna</option>
+            <option value="shiva">Lord Shiva</option>
+            <option value="rama">Lord Rama</option>
+            <option value="hanuman">Lord Hanuman</option>
+            <option value="devi">Goddess Devi</option>
+            <option value="ganesha">Lord Ganesha</option>
+          </select>
+          <select id="language-filter">
+            <option value="">All Languages</option>
+            <option value="hindi">Hindi</option>
+            <option value="sanskrit">Sanskrit</option>
+            <option value="gujarati">Gujarati</option>
+            <option value="tamil">Tamil</option>
+            <option value="bengali">Bengali</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Playlists -->
+    <section class="playlists-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Curated Playlists</h2>
+          <a href="#" class="view-all"
+            >View All <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="playlist-carousel">
+          <div class="playlist-card">
+            <div class="playlist-cover">
+              <img
+                src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                alt="Morning Prayers"
+              />
+              <div class="play-overlay">
+                <button class="play-playlist-btn">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="playlist-info">
+              <h3>Morning Prayers</h3>
+              <p>15 songs • Divine start to your day</p>
+            </div>
+          </div>
+
+          <div class="playlist-card">
+            <div class="playlist-cover">
+              <img
+                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                alt="Krishna Bhajans"
+              />
+              <div class="play-overlay">
+                <button class="play-playlist-btn">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="playlist-info">
+              <h3>Krishna Bhajans</h3>
+              <p>22 songs • Melodious devotion</p>
+            </div>
+          </div>
+
+          <div class="playlist-card">
+            <div class="playlist-cover">
+              <img
+                src="https://images.unsplash.com/photo-1542048825-4ed16bb2a7ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                alt="Evening Aartis"
+              />
+              <div class="play-overlay">
+                <button class="play-playlist-btn">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="playlist-info">
+              <h3>Evening Aartis</h3>
+              <p>18 songs • Peaceful evening rituals</p>
+            </div>
+          </div>
+
+          <div class="playlist-card">
+            <div class="playlist-cover">
+              <img
+                src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                alt="Shiv Mantras"
+              />
+              <div class="play-overlay">
+                <button class="play-playlist-btn">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="playlist-info">
+              <h3>Shiv Mantras</h3>
+              <p>12 songs • Powerful chants</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Songs -->
+    <section class="top-songs-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Top Songs</h2>
+          <div class="view-options">
+            <button class="view-btn active" data-view="grid">
+              <i class="fas fa-th"></i>
+            </button>
+            <button class="view-btn" data-view="list">
+              <i class="fas fa-list"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="songs-container grid-view" id="songs-container">
+          <!-- Song Card 1 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Hanuman Chalisa"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="hanuman-chalisa">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Hanuman Chalisa</h4>
+              <p>Tulsidas</p>
+              <span class="duration">4:32</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Card 2 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Om Namah Shivaya"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="om-namah-shivaya">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Om Namah Shivaya</h4>
+              <p>Traditional</p>
+              <span class="duration">6:15</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Card 3 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1542048825-4ed16bb2a7ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Govind Bolo"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="govind-bolo">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Govind Bolo Hari Gopal Bolo</h4>
+              <p>Anup Jalota</p>
+              <span class="duration">5:21</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Card 4 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Ganesha Aarti"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="ganesha-aarti">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Jai Ganesh Deva</h4>
+              <p>Traditional</p>
+              <span class="duration">3:45</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Card 5 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Raghupati Raghav"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="raghupati-raghav">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Raghupati Raghav Raja Ram</h4>
+              <p>Mahatma Gandhi</p>
+              <span class="duration">4:18</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Card 6 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1605792657660-596af9009e82?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Durga Mata"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="durga-mata">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Jai Ambe Gauri</h4>
+              <p>Traditional</p>
+              <span class="duration">5:02</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Card 7 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1580983563865-4e3b60dea5cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Sai Baba"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="sai-baba">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Om Sai Ram</h4>
+              <p>Suresh Wadkar</p>
+              <span class="duration">4:55</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song Card 8 -->
+          <div class="song-card">
+            <div class="song-cover">
+              <img
+                src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                alt="Vishnu Mantra"
+              />
+              <div class="song-overlay">
+                <button class="play-song-btn" data-song="vishnu-mantra">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </div>
+            <div class="song-info">
+              <h4>Om Namo Narayanaya</h4>
+              <p>Traditional</p>
+              <span class="duration">7:33</span>
+            </div>
+            <div class="song-actions">
+              <button class="action-btn favorite-btn">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn download-btn">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="action-btn share-btn">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-section">
+          <button class="btn load-more-btn" id="load-more-songs">
+            Load More Songs
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audio Player -->
+    <div class="audio-player" id="audio-player">
+      <div class="player-content">
+        <div class="now-playing">
+          <div class="song-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&q=80"
+              alt="Current Song"
+              id="current-song-thumb"
+            />
+          </div>
+          <div class="song-details">
+            <h5 id="current-song-title">Select a song to play</h5>
+            <p id="current-song-artist">Artist</p>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button class="control-btn" id="prev-btn">
+            <i class="fas fa-step-backward"></i>
+          </button>
+          <button class="control-btn play-pause-btn" id="play-pause-btn">
+            <i class="fas fa-play"></i>
+          </button>
+          <button class="control-btn" id="next-btn">
+            <i class="fas fa-step-forward"></i>
+          </button>
+        </div>
+
+        <div class="progress-section">
+          <span class="current-time" id="current-time">0:00</span>
+          <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-handle" id="progress-handle"></div>
+          </div>
+          <span class="total-time" id="total-time">0:00</span>
+        </div>
+
+        <div class="player-options">
+          <button class="option-btn" id="repeat-btn">
+            <i class="fas fa-redo-alt"></i>
+          </button>
+          <button class="option-btn" id="shuffle-btn">
+            <i class="fas fa-random"></i>
+          </button>
+          <div class="volume-control">
+            <button class="option-btn" id="volume-btn">
+              <i class="fas fa-volume-up"></i>
+            </button>
+            <div class="volume-slider">
+              <input
+                type="range"
+                id="volume-range"
+                min="0"
+                max="100"
+                value="70"
+              />
+            </div>
+          </div>
+          <button class="option-btn" id="playlist-btn">
+            <i class="fas fa-list"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="logo">
+              <i class="fas fa-om"></i>
+              <span>TapYatra</span>
+            </div>
+            <p>
+              Your comprehensive digital companion for spiritual journeys and
+              devotional experiences.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="temples.html">Temples</a></li>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="bhakti-geet.html">Bhakti Geet</a></li>
+              <li><a href="routes.html">Plan Route</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-envelope"></i> support@tapyatra.com</p>
+            <p><i class="fas fa-phone"></i> +91-9876543210</p>
+            <p><i class="fas fa-clock"></i> Mon-Fri, 9 AM - 5 PM IST</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 TapYatra. All rights reserved. Made with
+            <i class="fas fa-heart"></i> for devotees.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/bhakti-geet.js"></script>
+  </body>
+</html>

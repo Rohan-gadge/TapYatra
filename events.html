@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temple Events & Festivals - TapYatra</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/events.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-om"></i>
+          <span>TapYatra</span>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="temples.html" class="nav-link">Temples</a>
+          <a href="bhakti-geet.html" class="nav-link">Bhakti Geet</a>
+          <a href="events.html" class="nav-link active">Events</a>
+          <a href="routes.html" class="nav-link">Routes</a>
+          <a href="tickets.html" class="nav-link">Tickets</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-controls">
+          <div class="language-switch">
+            <i class="fas fa-globe"></i>
+            <select id="language-select">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+            </select>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="events-header">
+      <div class="container">
+        <h1>Temple Events & Festivals</h1>
+        <p>Discover spiritual celebrations and sacred occasions</p>
+      </div>
+    </section>
+
+    <!-- Event Tabs and Filters -->
+    <section class="events-controls">
+      <div class="container">
+        <div class="event-tabs">
+          <button class="tab-btn active" data-tab="upcoming">
+            <i class="fas fa-calendar-plus"></i>
+            Upcoming Events
+          </button>
+          <button class="tab-btn" data-tab="past">
+            <i class="fas fa-history"></i>
+            Past Events
+          </button>
+          <button class="tab-btn" data-tab="calendar">
+            <i class="fas fa-calendar-alt"></i>
+            Calendar View
+          </button>
+        </div>
+
+        <div class="event-filters">
+          <div class="filter-group">
+            <select id="temple-filter">
+              <option value="">All Temples</option>
+              <option value="golden-temple">Golden Temple</option>
+              <option value="kashi-vishwanath">Kashi Vishwanath</option>
+              <option value="meenakshi">Meenakshi Temple</option>
+              <option value="tirupati">Tirupati Balaji</option>
+            </select>
+
+            <select id="location-filter">
+              <option value="">All Locations</option>
+              <option value="punjab">Punjab</option>
+              <option value="uttar-pradesh">Uttar Pradesh</option>
+              <option value="tamil-nadu">Tamil Nadu</option>
+              <option value="andhra-pradesh">Andhra Pradesh</option>
+            </select>
+
+            <select id="category-filter">
+              <option value="">All Categories</option>
+              <option value="festival">Festivals</option>
+              <option value="puja">Special Pujas</option>
+              <option value="ceremony">Ceremonies</option>
+              <option value="celebration">Celebrations</option>
+            </select>
+
+            <input type="date" id="date-filter" class="date-input" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Content -->
+    <section class="events-content">
+      <div class="container">
+        <!-- Upcoming Events Tab -->
+        <div class="tab-content active" id="upcoming-tab">
+          <div class="events-grid">
+            <!-- Featured Event -->
+            <div class="featured-event">
+              <div class="event-image">
+                <img
+                  src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Gita Jayanti"
+                />
+                <div class="event-badge">Featured</div>
+              </div>
+              <div class="event-details">
+                <div class="event-date-large">
+                  <span class="day">15</span>
+                  <span class="month">December</span>
+                  <span class="year">2024</span>
+                </div>
+                <div class="event-info">
+                  <h2>Gita Jayanti Celebration</h2>
+                  <p class="event-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    ISKCON Temple, Delhi
+                  </p>
+                  <p class="event-time">
+                    <i class="fas fa-clock"></i>
+                    6:00 AM - 10:00 PM
+                  </p>
+                  <p class="event-description">
+                    Grand celebration of the birth of Bhagavad Gita with special
+                    recitations, cultural programs, and community feast. Join
+                    thousands of devotees in this spiritual gathering.
+                  </p>
+                  <div class="event-tags">
+                    <span class="tag">Festival</span>
+                    <span class="tag">Bhagavad Gita</span>
+                    <span class="tag">Cultural Program</span>
+                  </div>
+                  <div class="event-actions">
+                    <button class="btn">View Details</button>
+                    <button class="btn btn-outline">Add to Calendar</button>
+                    <button class="btn-action share-btn">
+                      <i class="fas fa-share-alt"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Regular Events -->
+            <div class="regular-events">
+              <div class="event-card">
+                <div class="event-date">
+                  <span class="day">18</span>
+                  <span class="month">Dec</span>
+                </div>
+                <div class="event-content">
+                  <h3>Margashirsha Purnima</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Various Temples Nationwide
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    All Day Event
+                  </p>
+                  <p class="description">
+                    Sacred full moon day with special significance in Hinduism.
+                    Join evening aartis and moon worship ceremonies.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category">Festival</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">Details</button>
+                      <button class="btn-small btn-outline">Remind Me</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="event-card">
+                <div class="event-date">
+                  <span class="day">22</span>
+                  <span class="month">Dec</span>
+                </div>
+                <div class="event-content">
+                  <h3>Winter Solstice Celebration</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Konark Sun Temple, Odisha
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    5:30 AM - 8:00 AM
+                  </p>
+                  <p class="description">
+                    Witness the spectacular sunrise on the winter solstice at
+                    the magnificent Sun Temple with special rituals.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category">Ceremony</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">Details</button>
+                      <button class="btn-small btn-outline">Remind Me</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="event-card">
+                <div class="event-date">
+                  <span class="day">25</span>
+                  <span class="month">Dec</span>
+                </div>
+                <div class="event-content">
+                  <h3>Christmas Prayer Service</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    St. Thomas Cathedral, Mumbai
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    7:00 PM - 11:00 PM
+                  </p>
+                  <p class="description">
+                    Special Christmas Eve service with carol singing, midnight
+                    mass, and community celebration.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category">Celebration</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">Details</button>
+                      <button class="btn-small btn-outline">Remind Me</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="event-card">
+                <div class="event-date">
+                  <span class="day">01</span>
+                  <span class="month">Jan</span>
+                </div>
+                <div class="event-content">
+                  <h3>New Year Blessing Ceremony</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Golden Temple, Amritsar
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    12:00 AM - 2:00 AM
+                  </p>
+                  <p class="description">
+                    Welcome the new year with special prayers, community
+                    gathering, and langar service for all devotees.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category">Ceremony</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">Details</button>
+                      <button class="btn-small btn-outline">Remind Me</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="event-card">
+                <div class="event-date">
+                  <span class="day">05</span>
+                  <span class="month">Jan</span>
+                </div>
+                <div class="event-content">
+                  <h3>Guru Gobind Singh Jayanti</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Gurudwaras Nationwide
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    4:00 AM - 10:00 PM
+                  </p>
+                  <p class="description">
+                    Celebrate the birth anniversary of the tenth Sikh Guru with
+                    kirtan, langar, and nagar kirtan processions.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category">Festival</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">Details</button>
+                      <button class="btn-small btn-outline">Remind Me</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="event-card">
+                <div class="event-date">
+                  <span class="day">14</span>
+                  <span class="month">Jan</span>
+                </div>
+                <div class="event-content">
+                  <h3>Makar Sankranti Festival</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Jagannath Temple, Puri
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    6:00 AM - 8:00 PM
+                  </p>
+                  <p class="description">
+                    Harvest festival celebration with special offerings, kite
+                    flying, and traditional sweets distribution.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category">Festival</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">Details</button>
+                      <button class="btn-small btn-outline">Remind Me</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Events Tab -->
+        <div class="tab-content" id="past-tab">
+          <div class="events-grid">
+            <div class="regular-events">
+              <div class="event-card past-event">
+                <div class="event-date">
+                  <span class="day">12</span>
+                  <span class="month">Nov</span>
+                </div>
+                <div class="event-content">
+                  <h3>Diwali Celebration</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Temples Nationwide
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    Completed
+                  </p>
+                  <p class="description">
+                    Grand Diwali celebrations with lakshmi puja, diyas lighting,
+                    and community festivities across all major temples.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category past">Completed</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">View Photos</button>
+                      <button class="btn-small btn-outline">
+                        Event Report
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="event-card past-event">
+                <div class="event-date">
+                  <span class="day">24</span>
+                  <span class="month">Oct</span>
+                </div>
+                <div class="event-content">
+                  <h3>Karva Chauth Celebration</h3>
+                  <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Various Temples
+                  </p>
+                  <p class="time">
+                    <i class="fas fa-clock"></i>
+                    Completed
+                  </p>
+                  <p class="description">
+                    Special prayers and moon sighting ceremonies for married
+                    women observing the Karva Chauth fast.
+                  </p>
+                  <div class="event-footer">
+                    <span class="category past">Completed</span>
+                    <div class="event-buttons">
+                      <button class="btn-small">View Photos</button>
+                      <button class="btn-small btn-outline">
+                        Event Report
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendar View Tab -->
+        <div class="tab-content" id="calendar-tab">
+          <div class="calendar-container">
+            <div class="calendar-header">
+              <button class="calendar-nav" id="prev-month">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <h3 id="calendar-month-year">December 2024</h3>
+              <button class="calendar-nav" id="next-month">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+            <div class="calendar-grid">
+              <div class="calendar-day-header">Sun</div>
+              <div class="calendar-day-header">Mon</div>
+              <div class="calendar-day-header">Tue</div>
+              <div class="calendar-day-header">Wed</div>
+              <div class="calendar-day-header">Thu</div>
+              <div class="calendar-day-header">Fri</div>
+              <div class="calendar-day-header">Sat</div>
+
+              <!-- Calendar days will be dynamically generated -->
+              <div class="calendar-day">1</div>
+              <div class="calendar-day">2</div>
+              <div class="calendar-day">3</div>
+              <div class="calendar-day">4</div>
+              <div class="calendar-day">5</div>
+              <div class="calendar-day">6</div>
+              <div class="calendar-day">7</div>
+              <div class="calendar-day">8</div>
+              <div class="calendar-day">9</div>
+              <div class="calendar-day">10</div>
+              <div class="calendar-day">11</div>
+              <div class="calendar-day">12</div>
+              <div class="calendar-day">13</div>
+              <div class="calendar-day">14</div>
+              <div class="calendar-day has-event">
+                15
+                <div class="event-dot"></div>
+              </div>
+              <div class="calendar-day">16</div>
+              <div class="calendar-day">17</div>
+              <div class="calendar-day has-event">
+                18
+                <div class="event-dot"></div>
+              </div>
+              <div class="calendar-day">19</div>
+              <div class="calendar-day">20</div>
+              <div class="calendar-day">21</div>
+              <div class="calendar-day has-event">
+                22
+                <div class="event-dot"></div>
+              </div>
+              <div class="calendar-day">23</div>
+              <div class="calendar-day">24</div>
+              <div class="calendar-day has-event">
+                25
+                <div class="event-dot"></div>
+              </div>
+              <div class="calendar-day">26</div>
+              <div class="calendar-day">27</div>
+              <div class="calendar-day">28</div>
+              <div class="calendar-day">29</div>
+              <div class="calendar-day">30</div>
+              <div class="calendar-day">31</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="logo">
+              <i class="fas fa-om"></i>
+              <span>TapYatra</span>
+            </div>
+            <p>
+              Your comprehensive digital companion for spiritual journeys and
+              devotional experiences.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="temples.html">Temples</a></li>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="bhakti-geet.html">Bhakti Geet</a></li>
+              <li><a href="routes.html">Plan Route</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-envelope"></i> support@tapyatra.com</p>
+            <p><i class="fas fa-phone"></i> +91-9876543210</p>
+            <p><i class="fas fa-clock"></i> Mon-Fri, 9 AM - 5 PM IST</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 TapYatra. All rights reserved. Made with
+            <i class="fas fa-heart"></i> for devotees.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/events.js"></script>
+  </body>
+</html>

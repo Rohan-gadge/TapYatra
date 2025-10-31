@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Tickets - TapYatra</title>
+    <link rel="stylesheet" href="./css/tickets.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-om"></i>
+          <span>TapYatra</span>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="temples.html" class="nav-link">Temples</a>
+          <a href="bhakti-geet.html" class="nav-link">Bhakti Geet</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="routes.html" class="nav-link">Routes</a>
+          <a href="tickets.html" class="nav-link active">Tickets</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-controls">
+          <div class="language-switch">
+            <i class="fas fa-globe"></i>
+            <select id="language-select">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+            </select>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="tickets-header">
+      <div class="container">
+        <h1>Book Your Journey</h1>
+        <p>
+          Seamless booking for trains, buses, and flights to sacred destinations
+        </p>
+      </div>
+    </section>
+
+    <!-- Booking Tabs -->
+    <section class="booking-tabs">
+      <div class="container">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="trains">
+            <i class="fas fa-train"></i>
+            <span>Trains</span>
+          </button>
+          <button class="tab-btn" data-tab="buses">
+            <i class="fas fa-bus"></i>
+            <span>Buses</span>
+          </button>
+          <button class="tab-btn" data-tab="flights">
+            <i class="fas fa-plane"></i>
+            <span>Flights</span>
+          </button>
+          <button class="tab-btn" data-tab="hotels">
+            <i class="fas fa-hotel"></i>
+            <span>Hotels</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Forms -->
+    <section class="booking-section">
+      <div class="container">
+        <!-- Train Booking -->
+        <div class="booking-form active" id="trains">
+          <div class="form-container">
+            <div class="form-header">
+              <h2><i class="fas fa-train"></i> Train Booking</h2>
+              <p>Book train tickets to temple cities across India</p>
+            </div>
+
+            <form class="ticket-form" id="train-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="train-from">From</label>
+                  <input
+                    type="text"
+                    id="train-from"
+                    placeholder="Departure city"
+                    required
+                  />
+                  <div class="popular-suggestions">
+                    <span class="suggestion" data-city="Delhi">Delhi</span>
+                    <span class="suggestion" data-city="Mumbai">Mumbai</span>
+                    <span class="suggestion" data-city="Kolkata">Kolkata</span>
+                  </div>
+                </div>
+                <div class="swap-cities">
+                  <button type="button" class="swap-btn">
+                    <i class="fas fa-exchange-alt"></i>
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label for="train-to">To</label>
+                  <input
+                    type="text"
+                    id="train-to"
+                    placeholder="Destination city"
+                    required
+                  />
+                  <div class="popular-suggestions">
+                    <span class="suggestion" data-city="Varanasi"
+                      >Varanasi</span
+                    >
+                    <span class="suggestion" data-city="Haridwar"
+                      >Haridwar</span
+                    >
+                    <span class="suggestion" data-city="Tirupati"
+                      >Tirupati</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="train-departure">Departure Date</label>
+                  <input type="date" id="train-departure" required />
+                </div>
+                <div class="form-group">
+                  <label for="train-return">Return Date (Optional)</label>
+                  <input type="date" id="train-return" />
+                </div>
+                <div class="form-group">
+                  <label for="train-class">Class</label>
+                  <select id="train-class" required>
+                    <option value="">Select Class</option>
+                    <option value="sleeper">Sleeper (SL)</option>
+                    <option value="3ac">AC 3 Tier (3A)</option>
+                    <option value="2ac">AC 2 Tier (2A)</option>
+                    <option value="1ac">AC First Class (1A)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="train-passengers">Passengers</label>
+                  <select id="train-passengers" required>
+                    <option value="1">1 Passenger</option>
+                    <option value="2">2 Passengers</option>
+                    <option value="3">3 Passengers</option>
+                    <option value="4">4 Passengers</option>
+                    <option value="5">5 Passengers</option>
+                    <option value="6">6 Passengers</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Travel Type</label>
+                  <div class="radio-group">
+                    <label class="radio-label">
+                      <input
+                        type="radio"
+                        name="train-type"
+                        value="oneway"
+                        checked
+                      />
+                      <span class="radio-custom"></span>
+                      One Way
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="train-type" value="roundtrip" />
+                      <span class="radio-custom"></span>
+                      Round Trip
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i>
+                Search Trains
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bus Booking -->
+        <div class="booking-form" id="buses">
+          <div class="form-container">
+            <div class="form-header">
+              <h2><i class="fas fa-bus"></i> Bus Booking</h2>
+              <p>Comfortable bus travel to pilgrimage destinations</p>
+            </div>
+
+            <form class="ticket-form" id="bus-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bus-from">From</label>
+                  <input
+                    type="text"
+                    id="bus-from"
+                    placeholder="Departure city"
+                    required
+                  />
+                </div>
+                <div class="swap-cities">
+                  <button type="button" class="swap-btn">
+                    <i class="fas fa-exchange-alt"></i>
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label for="bus-to">To</label>
+                  <input
+                    type="text"
+                    id="bus-to"
+                    placeholder="Destination city"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bus-departure">Departure Date</label>
+                  <input type="date" id="bus-departure" required />
+                </div>
+                <div class="form-group">
+                  <label for="bus-return">Return Date (Optional)</label>
+                  <input type="date" id="bus-return" />
+                </div>
+                <div class="form-group">
+                  <label for="bus-passengers">Passengers</label>
+                  <select id="bus-passengers" required>
+                    <option value="1">1 Passenger</option>
+                    <option value="2">2 Passengers</option>
+                    <option value="3">3 Passengers</option>
+                    <option value="4">4 Passengers</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i>
+                Search Buses
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Flight Booking -->
+        <div class="booking-form" id="flights">
+          <div class="form-container">
+            <div class="form-header">
+              <h2><i class="fas fa-plane"></i> Flight Booking</h2>
+              <p>Quick flights to reach your spiritual destination</p>
+            </div>
+
+            <form class="ticket-form" id="flight-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="flight-from">From</label>
+                  <input
+                    type="text"
+                    id="flight-from"
+                    placeholder="Departure airport"
+                    required
+                  />
+                </div>
+                <div class="swap-cities">
+                  <button type="button" class="swap-btn">
+                    <i class="fas fa-exchange-alt"></i>
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label for="flight-to">To</label>
+                  <input
+                    type="text"
+                    id="flight-to"
+                    placeholder="Destination airport"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="flight-departure">Departure Date</label>
+                  <input type="date" id="flight-departure" required />
+                </div>
+                <div class="form-group">
+                  <label for="flight-return">Return Date (Optional)</label>
+                  <input type="date" id="flight-return" />
+                </div>
+                <div class="form-group">
+                  <label for="flight-class">Class</label>
+                  <select id="flight-class" required>
+                    <option value="">Select Class</option>
+                    <option value="economy">Economy</option>
+                    <option value="premium-economy">Premium Economy</option>
+                    <option value="business">Business</option>
+                    <option value="first">First Class</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="flight-passengers">Passengers</label>
+                  <div class="passenger-selector">
+                    <div class="passenger-type">
+                      <span>Adults</span>
+                      <div class="counter">
+                        <button type="button" class="counter-btn minus">
+                          -
+                        </button>
+                        <span class="count" id="adults-count">1</span>
+                        <button type="button" class="counter-btn plus">
+                          +
+                        </button>
+                      </div>
+                    </div>
+                    <div class="passenger-type">
+                      <span>Children</span>
+                      <div class="counter">
+                        <button type="button" class="counter-btn minus">
+                          -
+                        </button>
+                        <span class="count" id="children-count">0</span>
+                        <button type="button" class="counter-btn plus">
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i>
+                Search Flights
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Hotel Booking -->
+        <div class="booking-form" id="hotels">
+          <div class="form-container">
+            <div class="form-header">
+              <h2><i class="fas fa-hotel"></i> Hotel Booking</h2>
+              <p>Comfortable stays near temples and pilgrimage sites</p>
+            </div>
+
+            <form class="ticket-form" id="hotel-form">
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="hotel-destination">Destination</label>
+                  <input
+                    type="text"
+                    id="hotel-destination"
+                    placeholder="City or temple name"
+                    required
+                  />
+                  <div class="popular-suggestions">
+                    <span class="suggestion" data-city="Varanasi"
+                      >Varanasi</span
+                    >
+                    <span class="suggestion" data-city="Rishikesh"
+                      >Rishikesh</span
+                    >
+                    <span class="suggestion" data-city="Amritsar"
+                      >Amritsar</span
+                    >
+                    <span class="suggestion" data-city="Tirupati"
+                      >Tirupati</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="hotel-checkin">Check-in Date</label>
+                  <input type="date" id="hotel-checkin" required />
+                </div>
+                <div class="form-group">
+                  <label for="hotel-checkout">Check-out Date</label>
+                  <input type="date" id="hotel-checkout" required />
+                </div>
+                <div class="form-group">
+                  <label for="hotel-rooms">Rooms</label>
+                  <select id="hotel-rooms" required>
+                    <option value="1">1 Room</option>
+                    <option value="2">2 Rooms</option>
+                    <option value="3">3 Rooms</option>
+                    <option value="4">4 Rooms</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="hotel-guests">Guests per Room</label>
+                  <div class="guest-selector">
+                    <div class="guest-type">
+                      <span>Adults</span>
+                      <div class="counter">
+                        <button type="button" class="counter-btn minus">
+                          -
+                        </button>
+                        <span class="count" id="hotel-adults-count">2</span>
+                        <button type="button" class="counter-btn plus">
+                          +
+                        </button>
+                      </div>
+                    </div>
+                    <div class="guest-type">
+                      <span>Children</span>
+                      <div class="counter">
+                        <button type="button" class="counter-btn minus">
+                          -
+                        </button>
+                        <span class="count" id="hotel-children-count">0</span>
+                        <button type="button" class="counter-btn plus">
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i>
+                Search Hotels
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="popular-destinations">
+      <div class="container">
+        <div class="section-header">
+          <h2>Popular Pilgrimage Destinations</h2>
+          <p>Quick booking options for most visited spiritual places</p>
+        </div>
+
+        <div class="destinations-grid">
+          <div class="destination-card">
+            <div class="destination-image">
+              <img
+                src="https://images.unsplash.com/photo-1605106715994-18d3fecffb98?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Varanasi"
+              />
+              <div class="destination-overlay">
+                <h3>Varanasi</h3>
+                <p>Spiritual Capital of India</p>
+              </div>
+            </div>
+            <div class="quick-booking">
+              <button class="quick-btn" data-destination="Varanasi">
+                <i class="fas fa-train"></i> Trains
+              </button>
+              <button class="quick-btn" data-destination="Varanasi">
+                <i class="fas fa-plane"></i> Flights
+              </button>
+              <button class="quick-btn" data-destination="Varanasi">
+                <i class="fas fa-hotel"></i> Hotels
+              </button>
+            </div>
+          </div>
+
+          <div class="destination-card">
+            <div class="destination-image">
+              <img
+                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Amritsar"
+              />
+              <div class="destination-overlay">
+                <h3>Amritsar</h3>
+                <p>Golden Temple City</p>
+              </div>
+            </div>
+            <div class="quick-booking">
+              <button class="quick-btn" data-destination="Amritsar">
+                <i class="fas fa-train"></i> Trains
+              </button>
+              <button class="quick-btn" data-destination="Amritsar">
+                <i class="fas fa-plane"></i> Flights
+              </button>
+              <button class="quick-btn" data-destination="Amritsar">
+                <i class="fas fa-hotel"></i> Hotels
+              </button>
+            </div>
+          </div>
+
+          <div class="destination-card">
+            <div class="destination-image">
+              <img
+                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Tirupati"
+              />
+              <div class="destination-overlay">
+                <h3>Tirupati</h3>
+                <p>Lord Balaji Temple</p>
+              </div>
+            </div>
+            <div class="quick-booking">
+              <button class="quick-btn" data-destination="Tirupati">
+                <i class="fas fa-train"></i> Trains
+              </button>
+              <button class="quick-btn" data-destination="Tirupati">
+                <i class="fas fa-plane"></i> Flights
+              </button>
+              <button class="quick-btn" data-destination="Tirupati">
+                <i class="fas fa-hotel"></i> Hotels
+              </button>
+            </div>
+          </div>
+
+          <div class="destination-card">
+            <div class="destination-image">
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Rishikesh"
+              />
+              <div class="destination-overlay">
+                <h3>Rishikesh</h3>
+                <p>Yoga Capital of World</p>
+              </div>
+            </div>
+            <div class="quick-booking">
+              <button class="quick-btn" data-destination="Rishikesh">
+                <i class="fas fa-train"></i> Trains
+              </button>
+              <button class="quick-btn" data-destination="Rishikesh">
+                <i class="fas fa-plane"></i> Flights
+              </button>
+              <button class="quick-btn" data-destination="Rishikesh">
+                <i class="fas fa-hotel"></i> Hotels
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Benefits -->
+    <section class="booking-benefits">
+      <div class="container">
+        <h2>Why Book with TapYatra?</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure Booking</h3>
+            <p>
+              Your payments and personal information are completely secure with
+              our encrypted booking system.
+            </p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3>24/7 Support</h3>
+            <p>
+              Round-the-clock customer support to assist you with any booking
+              queries or travel concerns.
+            </p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-tags"></i>
+            </div>
+            <h3>Best Prices</h3>
+            <p>
+              Compare prices from multiple providers to get the best deals on
+              your spiritual journey.
+            </p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Instant Confirmation</h3>
+            <p>
+              Get instant booking confirmations and e-tickets directly on your
+              mobile device.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="logo">
+              <i class="fas fa-om"></i>
+              <span>TapYatra</span>
+            </div>
+            <p>
+              Your comprehensive digital companion for spiritual journeys and
+              devotional experiences.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="temples.html">Temples</a></li>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="bhakti-geet.html">Bhakti Geet</a></li>
+              <li><a href="routes.html">Plan Route</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-envelope"></i> support@tapyatra.com</p>
+            <p><i class="fas fa-phone"></i> +91-9876543210</p>
+            <p><i class="fas fa-clock"></i> Mon-Fri, 9 AM - 5 PM IST</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 TapYatra. All rights reserved. Made with
+            <i class="fas fa-heart"></i> for devotees.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/tickets.js"></script>
+  </body>
+</html>

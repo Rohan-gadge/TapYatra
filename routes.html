@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan Your Route - TapYatra</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/routes.css">
+   
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-om"></i>
+          <span>TapYatra</span>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="temples.html" class="nav-link">Temples</a>
+          <a href="bhakti-geet.html" class="nav-link">Bhakti Geet</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="routes.html" class="nav-link active">Routes</a>
+          <a href="tickets.html" class="nav-link">Tickets</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-controls">
+          <div class="language-switch">
+            <i class="fas fa-globe"></i>
+            <select id="language-select">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+            </select>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="routes-header">
+      <div class="container">
+        <h1>Plan Your Spiritual Journey</h1>
+        <p>Create personalized routes to temples and sacred destinations</p>
+      </div>
+    </section>
+
+    <!-- Route Planner -->
+    <section class="route-planner">
+      <div class="container">
+        <div class="planner-wrapper">
+          <!-- Route Input Section -->
+          <div class="route-input-section">
+            <div class="planner-header">
+              <h2>Route Planner</h2>
+              <p>Plan your divine journey with multiple temple stops</p>
+            </div>
+
+            <div class="route-form">
+              <div class="location-inputs">
+                <div class="input-group">
+                  <label for="start-location">
+                    <i class="fas fa-map-marker-alt start-icon"></i>
+                    Starting Point
+                  </label>
+                  <input
+                    type="text"
+                    id="start-location"
+                    placeholder="Enter your starting location"
+                  />
+                  <button class="location-btn" id="current-location">
+                    <i class="fas fa-location-arrow"></i>
+                    Use Current Location
+                  </button>
+                </div>
+
+                <div class="waypoints-container" id="waypoints-container">
+                  <div class="input-group waypoint">
+                    <label>
+                      <i class="fas fa-plus-circle waypoint-icon"></i>
+                      Temple/Destination
+                    </label>
+                    <input
+                      type="text"
+                      class="waypoint-input"
+                      placeholder="Add temple or destination"
+                    />
+                    <button class="remove-waypoint" style="display: none">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button class="add-waypoint-btn" id="add-waypoint">
+                  <i class="fas fa-plus"></i>
+                  Add Another Stop
+                </button>
+
+                <div class="input-group">
+                  <label for="end-location">
+                    <i class="fas fa-flag-checkered end-icon"></i>
+                    Final Destination
+                  </label>
+                  <input
+                    type="text"
+                    id="end-location"
+                    placeholder="Enter final destination (optional)"
+                  />
+                </div>
+              </div>
+
+              <div class="route-options">
+                <div class="option-group">
+                  <label>Travel Mode</label>
+                  <div class="travel-modes">
+                    <button class="mode-btn active" data-mode="driving">
+                      <i class="fas fa-car"></i>
+                      Driving
+                    </button>
+                    <button class="mode-btn" data-mode="walking">
+                      <i class="fas fa-walking"></i>
+                      Walking
+                    </button>
+                    <button class="mode-btn" data-mode="transit">
+                      <i class="fas fa-bus"></i>
+                      Public Transit
+                    </button>
+                  </div>
+                </div>
+
+                <div class="option-group">
+                  <label>Route Preferences</label>
+                  <div class="preferences">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="avoid-tolls" />
+                      <span class="checkmark"></span>
+                      Avoid tolls
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="avoid-highways" />
+                      <span class="checkmark"></span>
+                      Avoid highways
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="shortest-route" />
+                      <span class="checkmark"></span>
+                      Shortest route
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button class="plan-route-btn" id="plan-route">
+                <i class="fas fa-route"></i>
+                Plan My Route
+              </button>
+            </div>
+          </div>
+
+          <!-- Map Section -->
+          <div class="map-section">
+            <div id="route-map" class="route-map">
+              <div class="map-placeholder">
+                <i class="fas fa-map"></i>
+                <h3>Interactive Route Map</h3>
+                <p>Your planned route will appear here</p>
+              </div>
+            </div>
+
+            <div class="route-info" id="route-info" style="display: none">
+              <div class="route-summary">
+                <h3>Route Summary</h3>
+                <div class="summary-stats">
+                  <div class="stat">
+                    <i class="fas fa-road"></i>
+                    <span class="stat-value" id="total-distance">--</span>
+                    <span class="stat-label">Total Distance</span>
+                  </div>
+                  <div class="stat">
+                    <i class="fas fa-clock"></i>
+                    <span class="stat-value" id="total-time">--</span>
+                    <span class="stat-label">Estimated Time</span>
+                  </div>
+                  <div class="stat">
+                    <i class="fas fa-gas-pump"></i>
+                    <span class="stat-value" id="fuel-cost">--</span>
+                    <span class="stat-label">Fuel Cost</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suggested Routes -->
+    <section class="suggested-routes">
+      <div class="container">
+        <div class="section-header">
+          <h2>Popular Pilgrimage Routes</h2>
+          <p>Explore these curated spiritual journeys</p>
+        </div>
+
+        <div class="routes-grid">
+          <div class="route-card">
+            <div class="route-image">
+              <img
+                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Char Dham Yatra"
+              />
+              <div class="route-overlay">
+                <button class="use-route-btn">Use This Route</button>
+              </div>
+            </div>
+            <div class="route-content">
+              <h3>Char Dham Yatra</h3>
+              <p class="route-description">
+                Visit the four sacred dhams: Yamunotri, Gangotri, Kedarnath, and
+                Badrinath
+              </p>
+              <div class="route-details">
+                <span class="detail"
+                  ><i class="fas fa-map-marked-alt"></i> 4 Temples</span
+                >
+                <span class="detail"><i class="fas fa-road"></i> 1,200 km</span>
+                <span class="detail"
+                  ><i class="fas fa-calendar-days"></i> 10-12 days</span
+                >
+              </div>
+              <div class="route-tags">
+                <span class="tag">Most Popular</span>
+                <span class="tag">Uttarakhand</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="route-card">
+            <div class="route-image">
+              <img
+                src="https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="South India Temple Circuit"
+              />
+              <div class="route-overlay">
+                <button class="use-route-btn">Use This Route</button>
+              </div>
+            </div>
+            <div class="route-content">
+              <h3>South India Temple Circuit</h3>
+              <p class="route-description">
+                Explore the magnificent temples of Tamil Nadu and Karnataka
+              </p>
+              <div class="route-details">
+                <span class="detail"
+                  ><i class="fas fa-map-marked-alt"></i> 8 Temples</span
+                >
+                <span class="detail"><i class="fas fa-road"></i> 800 km</span>
+                <span class="detail"
+                  ><i class="fas fa-calendar-days"></i> 7-9 days</span
+                >
+              </div>
+              <div class="route-tags">
+                <span class="tag">Architecture</span>
+                <span class="tag">Cultural</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="route-card">
+            <div class="route-image">
+              <img
+                src="https://images.unsplash.com/photo-1605106715994-18d3fecffb98?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Golden Triangle Spiritual"
+              />
+              <div class="route-overlay">
+                <button class="use-route-btn">Use This Route</button>
+              </div>
+            </div>
+            <div class="route-content">
+              <h3>Golden Triangle Spiritual</h3>
+              <p class="route-description">
+                Delhi-Agra-Jaipur route with sacred temples and historical
+                monuments
+              </p>
+              <div class="route-details">
+                <span class="detail"
+                  ><i class="fas fa-map-marked-alt"></i> 6 Sites</span
+                >
+                <span class="detail"><i class="fas fa-road"></i> 600 km</span>
+                <span class="detail"
+                  ><i class="fas fa-calendar-days"></i> 5-6 days</span
+                >
+              </div>
+              <div class="route-tags">
+                <span class="tag">Historical</span>
+                <span class="tag">Heritage</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="route-card">
+            <div class="route-image">
+              <img
+                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="Jyotirlinga Trail"
+              />
+              <div class="route-overlay">
+                <button class="use-route-btn">Use This Route</button>
+              </div>
+            </div>
+            <div class="route-content">
+              <h3>Jyotirlinga Trail</h3>
+              <p class="route-description">
+                Visit all 12 sacred Jyotirlinga temples across India
+              </p>
+              <div class="route-details">
+                <span class="detail"
+                  ><i class="fas fa-map-marked-alt"></i> 12 Temples</span
+                >
+                <span class="detail"><i class="fas fa-road"></i> 5,000 km</span>
+                <span class="detail"
+                  ><i class="fas fa-calendar-days"></i> 25-30 days</span
+                >
+              </div>
+              <div class="route-tags">
+                <span class="tag">Lord Shiva</span>
+                <span class="tag">Complete Circuit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Route Planning Tips -->
+    <section class="planning-tips">
+      <div class="container">
+        <h2>Planning Tips for Your Spiritual Journey</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3>Best Time to Visit</h3>
+            <p>
+              Check temple timings, festival dates, and weather conditions
+              before planning your route.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">
+              <i class="fas fa-hotel"></i>
+            </div>
+            <h3>Accommodation</h3>
+            <p>
+              Book accommodations in advance, especially during peak pilgrimage
+              seasons and festivals.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">
+              <i class="fas fa-first-aid"></i>
+            </div>
+            <h3>Health & Safety</h3>
+            <p>
+              Carry necessary medications, first aid kit, and check local health
+              advisories.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">
+              <i class="fas fa-hands-praying"></i>
+            </div>
+            <h3>Temple Etiquette</h3>
+            <p>
+              Respect dress codes, photography rules, and local customs at each
+              temple.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="logo">
+              <i class="fas fa-om"></i>
+              <span>TapYatra</span>
+            </div>
+            <p>
+              Your comprehensive digital companion for spiritual journeys and
+              devotional experiences.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="temples.html">Temples</a></li>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="bhakti-geet.html">Bhakti Geet</a></li>
+              <li><a href="routes.html">Plan Route</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-envelope"></i> support@tapyatra.com</p>
+            <p><i class="fas fa-phone"></i> +91-9876543210</p>
+            <p><i class="fas fa-clock"></i> Mon-Fri, 9 AM - 5 PM IST</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 TapYatra. All rights reserved. Made with
+            <i class="fas fa-heart"></i> for devotees.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/routes.js"></script>
+  </body>
+</html>

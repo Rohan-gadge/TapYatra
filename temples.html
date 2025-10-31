@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temples - TapYatra</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/temples.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-om"></i>
+          <span>TapYatra</span>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="temples.html" class="nav-link active">Temples</a>
+          <a href="bhakti-geet.html" class="nav-link">Bhakti Geet</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="routes.html" class="nav-link">Routes</a>
+          <a href="tickets.html" class="nav-link">Tickets</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-controls">
+          <div class="language-switch">
+            <i class="fas fa-globe"></i>
+            <select id="language-select">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+            </select>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Sacred Temples</h1>
+        <p>Discover divine destinations and sacred places of worship</p>
+      </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="temple-search">
+      <div class="container">
+        <div class="search-filters">
+          <div class="search-bar">
+            <input
+              type="text"
+              placeholder="Search temples, location, deity..."
+              id="temple-search"
+            />
+            <button class="search-btn">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+          <div class="filter-options">
+            <select id="location-filter">
+              <option value="">All Locations</option>
+              <option value="north">North India</option>
+              <option value="south">South India</option>
+              <option value="east">East India</option>
+              <option value="west">West India</option>
+            </select>
+            <select id="deity-filter">
+              <option value="">All Deities</option>
+              <option value="shiva">Lord Shiva</option>
+              <option value="vishnu">Lord Vishnu</option>
+              <option value="devi">Goddess Devi</option>
+              <option value="ganesha">Lord Ganesha</option>
+              <option value="hanuman">Lord Hanuman</option>
+            </select>
+            <select id="category-filter">
+              <option value="">All Categories</option>
+              <option value="ancient">Ancient</option>
+              <option value="architectural">Architectural Marvel</option>
+              <option value="pilgrimage">Pilgrimage</option>
+              <option value="popular">Most Popular</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Temple Grid -->
+    <section class="temples-grid-section">
+      <div class="container">
+        <div class="temple-grid" id="temple-grid">
+          <!-- Temple Card 1 -->
+          <div class="temple-card-detailed" data-temple="golden-temple">
+            <div class="temple-image">
+              <img
+                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                alt="Golden Temple"
+              />
+              <div class="temple-overlay">
+                <button class="view-details-btn">View Details</button>
+              </div>
+            </div>
+            <div class="temple-content">
+              <div class="temple-header">
+                <h3>Golden Temple (Harmandir Sahib)</h3>
+                <div class="temple-rating">
+                  <i class="fas fa-star"></i>
+                  <span>4.9</span>
+                </div>
+              </div>
+              <p class="temple-location">
+                <i class="fas fa-map-marker-alt"></i>
+                Amritsar, Punjab, India
+              </p>
+              <p class="temple-description">
+                The holiest Gurdwara of Sikhism, known for its stunning golden
+                architecture and spiritual serenity.
+              </p>
+              <div class="temple-tags">
+                <span class="tag">Most Sacred</span>
+                <span class="tag">Architecture</span>
+                <span class="tag">Pilgrimage</span>
+              </div>
+              <div class="temple-actions">
+                <button class="btn-action">
+                  <i class="fas fa-directions"></i>
+                  Get Directions
+                </button>
+                <button class="btn-action">
+                  <i class="fas fa-calendar"></i>
+                  View Events
+                </button>
+                <button class="btn-action favorite-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Temple Card 2 -->
+          <div class="temple-card-detailed" data-temple="kashi-vishwanath">
+            <div class="temple-image">
+              <img
+                src="https://images.unsplash.com/photo-1605106715994-18d3fecffb98?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                alt="Kashi Vishwanath"
+              />
+              <div class="temple-overlay">
+                <button class="view-details-btn">View Details</button>
+              </div>
+            </div>
+            <div class="temple-content">
+              <div class="temple-header">
+                <h3>Kashi Vishwanath Temple</h3>
+                <div class="temple-rating">
+                  <i class="fas fa-star"></i>
+                  <span>4.8</span>
+                </div>
+              </div>
+              <p class="temple-location">
+                <i class="fas fa-map-marker-alt"></i>
+                Varanasi, Uttar Pradesh, India
+              </p>
+              <p class="temple-description">
+                One of the twelve Jyotirlingas dedicated to Lord Shiva, located
+                in the spiritual capital of India.
+              </p>
+              <div class="temple-tags">
+                <span class="tag">Jyotirlinga</span>
+                <span class="tag">Ancient</span>
+                <span class="tag">Lord Shiva</span>
+              </div>
+              <div class="temple-actions">
+                <button class="btn-action">
+                  <i class="fas fa-directions"></i>
+                  Get Directions
+                </button>
+                <button class="btn-action">
+                  <i class="fas fa-calendar"></i>
+                  View Events
+                </button>
+                <button class="btn-action favorite-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Temple Card 3 -->
+          <div class="temple-card-detailed" data-temple="meenakshi-temple">
+            <div class="temple-image">
+              <img
+                src="https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                alt="Meenakshi Temple"
+              />
+              <div class="temple-overlay">
+                <button class="view-details-btn">View Details</button>
+              </div>
+            </div>
+            <div class="temple-content">
+              <div class="temple-header">
+                <h3>Meenakshi Amman Temple</h3>
+                <div class="temple-rating">
+                  <i class="fas fa-star"></i>
+                  <span>4.9</span>
+                </div>
+              </div>
+              <p class="temple-location">
+                <i class="fas fa-map-marker-alt"></i>
+                Madurai, Tamil Nadu, India
+              </p>
+              <p class="temple-description">
+                A historic Hindu temple with stunning Dravidian architecture and
+                colorful gopurams.
+              </p>
+              <div class="temple-tags">
+                <span class="tag">Architecture Marvel</span>
+                <span class="tag">Goddess Devi</span>
+                <span class="tag">Dravidian</span>
+              </div>
+              <div class="temple-actions">
+                <button class="btn-action">
+                  <i class="fas fa-directions"></i>
+                  Get Directions
+                </button>
+                <button class="btn-action">
+                  <i class="fas fa-calendar"></i>
+                  View Events
+                </button>
+                <button class="btn-action favorite-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Temple Card 4 -->
+          <div class="temple-card-detailed" data-temple="jagannath-puri">
+            <div class="temple-image">
+              <img
+                src="https://images.unsplash.com/photo-1541553135279-91cc0b0e3c38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                alt="Jagannath Puri"
+              />
+              <div class="temple-overlay">
+                <button class="view-details-btn">View Details</button>
+              </div>
+            </div>
+            <div class="temple-content">
+              <div class="temple-header">
+                <h3>Jagannath Temple</h3>
+                <div class="temple-rating">
+                  <i class="fas fa-star"></i>
+                  <span>4.7</span>
+                </div>
+              </div>
+              <p class="temple-location">
+                <i class="fas fa-map-marker-alt"></i>
+                Puri, Odisha, India
+              </p>
+              <p class="temple-description">
+                Famous for the annual Rath Yatra, one of the Char Dham
+                pilgrimage sites.
+              </p>
+              <div class="temple-tags">
+                <span class="tag">Char Dham</span>
+                <span class="tag">Lord Vishnu</span>
+                <span class="tag">Rath Yatra</span>
+              </div>
+              <div class="temple-actions">
+                <button class="btn-action">
+                  <i class="fas fa-directions"></i>
+                  Get Directions
+                </button>
+                <button class="btn-action">
+                  <i class="fas fa-calendar"></i>
+                  View Events
+                </button>
+                <button class="btn-action favorite-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Temple Card 5 -->
+          <div class="temple-card-detailed" data-temple="tirupati-balaji">
+            <div class="temple-image">
+              <img
+                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                alt="Tirupati Balaji"
+              />
+              <div class="temple-overlay">
+                <button class="view-details-btn">View Details</button>
+              </div>
+            </div>
+            <div class="temple-content">
+              <div class="temple-header">
+                <h3>Tirupati Balaji Temple</h3>
+                <div class="temple-rating">
+                  <i class="fas fa-star"></i>
+                  <span>4.8</span>
+                </div>
+              </div>
+              <p class="temple-location">
+                <i class="fas fa-map-marker-alt"></i>
+                Tirumala, Andhra Pradesh, India
+              </p>
+              <p class="temple-description">
+                One of the richest temples in the world, dedicated to Lord
+                Venkateswara.
+              </p>
+              <div class="temple-tags">
+                <span class="tag">Most Visited</span>
+                <span class="tag">Lord Vishnu</span>
+                <span class="tag">Richest Temple</span>
+              </div>
+              <div class="temple-actions">
+                <button class="btn-action">
+                  <i class="fas fa-directions"></i>
+                  Get Directions
+                </button>
+                <button class="btn-action">
+                  <i class="fas fa-calendar"></i>
+                  View Events
+                </button>
+                <button class="btn-action favorite-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Temple Card 6 -->
+          <div class="temple-card-detailed" data-temple="somnath-temple">
+            <div class="temple-image">
+              <img
+                src="https://images.unsplash.com/photo-1590736969955-71cc94901144?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                alt="Somnath Temple"
+              />
+              <div class="temple-overlay">
+                <button class="view-details-btn">View Details</button>
+              </div>
+            </div>
+            <div class="temple-content">
+              <div class="temple-header">
+                <h3>Somnath Temple</h3>
+                <div class="temple-rating">
+                  <i class="fas fa-star"></i>
+                  <span>4.6</span>
+                </div>
+              </div>
+              <p class="temple-location">
+                <i class="fas fa-map-marker-alt"></i>
+                Somnath, Gujarat, India
+              </p>
+              <p class="temple-description">
+                First among the twelve Jyotirlinga shrines of Shiva, rebuilt
+                multiple times.
+              </p>
+              <div class="temple-tags">
+                <span class="tag">First Jyotirlinga</span>
+                <span class="tag">Lord Shiva</span>
+                <span class="tag">Historical</span>
+              </div>
+              <div class="temple-actions">
+                <button class="btn-action">
+                  <i class="fas fa-directions"></i>
+                  Get Directions
+                </button>
+                <button class="btn-action">
+                  <i class="fas fa-calendar"></i>
+                  View Events
+                </button>
+                <button class="btn-action favorite-btn">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-section">
+          <button class="btn load-more-btn" id="load-more">
+            Load More Temples
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="logo">
+              <i class="fas fa-om"></i>
+              <span>TapYatra</span>
+            </div>
+            <p>
+              Your comprehensive digital companion for spiritual journeys and
+              devotional experiences.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="temples.html">Temples</a></li>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="bhakti-geet.html">Bhakti Geet</a></li>
+              <li><a href="routes.html">Plan Route</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-envelope"></i> support@tapyatra.com</p>
+            <p><i class="fas fa-phone"></i> +91-9876543210</p>
+            <p><i class="fas fa-clock"></i> Mon-Fri, 9 AM - 5 PM IST</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 TapYatra. All rights reserved. Made with
+            <i class="fas fa-heart"></i> for devotees.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/temples.js"></script>
+  </body>
+</html>
